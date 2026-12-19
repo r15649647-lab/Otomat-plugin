@@ -8,9 +8,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Oyun Kutuphanelerini Indir
+        run: |
+          mkdir refs
+          Invoke-WebRequest -Uri "https://github.com" -OutFile "Exiled.tar.gz"
+          tar -xzf Exiled.tar.gz -C refs
       - run: dotnet build -c Release
       - uses: actions/upload-artifact@v4
         with:
           name: Otomat-DLL
           path: bin/Release/net48/Otomat-plugin.dll
-          
