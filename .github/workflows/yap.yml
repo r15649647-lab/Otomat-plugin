@@ -8,11 +8,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Oyun Kutuphanelerini Indir
+      - name: SCPSL Sunucu Dosyalarini Indir
         run: |
-          mkdir refs
-          Invoke-WebRequest -Uri "https://github.com" -OutFile "Exiled.tar.gz"
-          tar -xzf Exiled.tar.gz -C refs
+          mkdir steamcmd
+          Invoke-WebRequest -Uri "https://akamaihd.net" -OutFile "steamcmd\steamcmd.zip"
+          Expand-Archive -Path "steamcmd\steamcmd.zip" -DestinationPath "steamcmd"
+          .\steamcmd\steamcmd.exe +force_install_dir ..\scpsl +login anonymous +app_update 996560 validate +quit
       - run: dotnet build -c Release
       - uses: actions/upload-artifact@v4
         with:
